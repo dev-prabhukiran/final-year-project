@@ -166,7 +166,7 @@ Training is designed for Google Colab and does not run locally by default.
 
 ## Live Demo
 
-[https://rt-stt.vercel.app](https://rt-stt.vercel.app)
+[https://voicescribe-beta.vercel.app](https://voicescribe-beta.vercel.app)
 
 Open this URL in a browser to access the live application.
 
