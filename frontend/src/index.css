@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 52% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 168 85% 47%;
+    --primary-foreground: 216 52% 8%;
+
+    --secondary: 213 22% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 213 22% 16%;
+    --muted-foreground: 213 22% 55%;
+
+    --accent: 168 85% 47%;
+    --accent-foreground: 216 52% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 22% 18%;
+    --input: 213 22% 18%;
+    --ring: 168 85% 47%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 168 85% 47%;
+    --sidebar-primary-foreground: 216 52% 8%;
+    --sidebar-accent: 213 22% 16%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 213 22% 18%;
+    --sidebar-ring: 168 85% 47%;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(168 85% 47%), hsl(168 85% 35%));
+    --gradient-cta: linear-gradient(135deg, hsl(168 85% 47%), hsl(180 70% 40%));
+    --gradient-bg-radial: radial-gradient(ellipse at 50% 0%, hsl(168 85% 47% / 0.08) 0%, transparent 60%);
+    --shadow-glow: 0 0 30px hsl(168 85% 47% / 0.3);
+    --shadow-card: 0 4px 24px hsl(216 52% 4% / 0.4);
+    --glass-bg: hsl(222 47% 11% / 0.6);
+    --glass-border: hsl(213 22% 25% / 0.3);
+    --surface: 220 45% 11%;
+    --surface-hover: 220 40% 14%;
+    --toolbar-bg: 220 50% 10%;
+    --canvas-bg: 220 53% 8%;
+    --glow-primary: 168 83% 47%;
+    --text-primary: 210 40% 98%;
+    --text-muted: 212 20% 55%;
+  }
+
+  .dark {
+    /* Same as root — dark-first design */
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 216 52% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 52% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 52% 8%;
+
+    --primary: 168 85% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 216 52% 8%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 213 22% 45%;
+
+    --accent: 168 85% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 20% 88%;
+    --input: 213 20% 88%;
+    --ring: 168 85% 40%;
+
+    --shadow-glow: 0 0 30px hsl(168 85% 47% / 0.15);
+    --shadow-card: 0 4px 24px hsl(216 52% 4% / 0.08);
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(213 20% 80% / 0.5);
+    --surface: 0 0% 100%;
+    --surface-hover: 210 20% 96%;
+    --toolbar-bg: 210 20% 96%;
+    --canvas-bg: 210 20% 98%;
+    --glow-primary: 168 83% 40%;
+    --text-primary: 220 53% 8%;
+    --text-muted: 212 15% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  .dashboard-layout {
+    overflow: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 9999px;
+    transition: background 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glow-shadow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(168 85% 47%), hsl(168 85% 65%));
+  }
+
+  .gradient-cta-bg {
+    background: var(--gradient-cta);
+  }
+
+  .gradient-bg-radial {
+    background-image: var(--gradient-bg-radial);
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .nav-link {
+    @apply relative text-muted-foreground hover:text-foreground transition-colors duration-200;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 origin-right transition-transform duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.6s ease-out 0.15s forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.6s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2.5s ease-in-out infinite;
+  }
+
+  .animate-counter {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-primary-sm {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.2);
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(168 90% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .toolbar-icon {
+    @apply w-11 h-11 rounded-lg flex items-center justify-center cursor-pointer transition-all duration-200;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .toolbar-icon:hover {
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    transform: scale(1.05);
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.15);
+  }
+
+  .toolbar-icon.active {
+    background: hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary));
+  }
+
+  .card-lift {
+    @apply transition-all duration-300;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px hsl(var(--primary) / 0.1), 0 4px 12px hsl(0 0% 0% / 0.3);
+  }
+
+  .mic-pulse {
+    animation: mic-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes mic-pulse {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 0 12px hsl(var(--primary) / 0);
+    }
+  }
+
+  @keyframes recording-dot {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .recording-dot {
+    animation: recording-dot 1s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSoft {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 hsl(168 85% 47% / 0.3);
+  }
+
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px 4px hsl(168 85% 47% / 0.15);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes waveform {
+
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.waveform-bar {
+  animation: waveform 1.2s ease-in-out infinite;
+}

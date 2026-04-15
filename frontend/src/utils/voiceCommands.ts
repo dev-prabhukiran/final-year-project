@@ -1,0 +1,15 @@
+export const VOICE_COMMANDS = [
+  { say: "Dot", insert: "." },
+  { say: "Comma", insert: "," },
+  { say: "Question mark", insert: "?" },
+  { say: "Colon", insert: ":" },
+  { say: "SemiColon", insert: ";" },
+  { say: "Exclamation mark", insert: "!" },
+  { say: "Dash", insert: "-" },
+  { say: "New line", insert: "\n" },
+  { say: "New paragraph", insert: "\n\n" },
+  { say: "Open Bracket", insert: "(" },
+  { say: "Close Bracket", insert: ")" },
+  { say: "Smiley", insert: ":-)" },
+  { say: "Sad face", insert: ":-(" },
+];
